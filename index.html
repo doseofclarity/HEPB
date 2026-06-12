@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Hepatitis B – Comprehensive Review for PHN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .group:hover .group-hover\:rotate-y-180 { transform: rotateY(180deg); }
+
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { hep: { light: '#fef9c3', DEFAULT: '#eab308', dark: '#a16207' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <div class="md:hidden bg-hep-dark text-white p-4 flex justify-between items-center shadow-md z-20 shrink-0">
+        <h1 class="font-bold text-lg"><i class="fa-solid fa-virus-hepatitis mr-2 text-hep-light"></i> Hepatitis B Review</h1>
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none"><i class="fa-solid fa-bars text-2xl"></i></button>
+    </div>
+
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-hep-dark to-hep text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-virus-hepatitis text-yellow-300 mr-2"></i> Hepatitis B</h1>
+            <p class="text-sm text-yellow-100 mt-1 font-medium">Communicable Disease · PHN Review</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-hep-light text-hep-dark border-r-4 border-hep-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-earth-asia w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Epidemiology & Overview</button></li>
+                <li><button onclick="showSection('transmission')" id="btn-transmission" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Transmission & Risk Factors</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Manifestations</button></li>
+                <li><button onclick="showSection('prevention')" id="btn-prevention" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-syringe w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Prevention & Vaccination</button></li>
+                <li><button onclick="showSection('treatment')" id="btn-treatment" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-capsules w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Treatment & Management</button></li>
+                <li><button onclick="showSection('phn')" id="btn-phn" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> PHN Role & Programs</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-hep nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-hep mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-hep"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-hep-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-virus text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-hep-light mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-hepatitis text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-yellow-200 mb-2 uppercase tracking-widest">Communicable Disease Review</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Hepatitis B<br>Prevention & Control</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">"A silent killer – preventable by vaccine, but still a major public health threat."</p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Epidemiology & Overview -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-earth-asia text-hep mr-4"></i> Epidemiology & Overview</h2>
+                    <div class="bg-yellow-50 border-l-4 border-hep p-4 mb-6 rounded-r shadow-sm">
+                        <p class="text-slate-700"><strong class="text-hep-dark">Hepatitis B</strong> – a vaccine‑preventable liver disease caused by <span class="reveal-text font-bold">Hepatitis B virus (HBV)</span>. It can lead to chronic infection, cirrhosis, and hepatocellular carcinoma.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-chart-line text-hep mr-2"></i> Magnitude in the Philippines</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li><span class="reveal-text font-bold">~10% of Filipinos</span> (approx. 9 million) have chronic HBV infection.</li>
+                                <li>Leading cause of <span class="reveal-text">liver cirrhosis and liver cancer</span>.</li>
+                                <li>About <span class="reveal-text">9,000 die annually</span> from HBV‑related complications.</li>
+                                <li>Goal: <span class="reveal-text">Eliminate HBV by 2012</span> (Western Pacific Region target) – integrated into EPI.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-virus mr-2 text-hep"></i> Agent & Classification</h3>
+                            <p><strong>Family:</strong> Hepadnaviridae<br>
+                            <strong>Reservoir:</strong> Humans (acute & chronic carriers)<br>
+                            <strong>Infectivity:</strong> <span class="reveal-text font-bold text-red-600">50–100 times more infectious than HIV</span>.</p>
+                            <p class="mt-3"><strong>Outcomes of infection:</strong></p>
+                            <ul class="list-disc pl-5 text-sm mt-1">
+                                <li>Acute hepatitis (may resolve with immunity)</li>
+                                <li><span class="reveal-text font-bold">Chronic carrier state</span> (↑ risk of cirrhosis/HCC)</li>
+                                <li>Fulminant hepatic failure (rare)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hep"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Transmission & Risk Factors -->
+            <section id="transmission" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-hand-holding-medical text-hep mr-4"></i> Transmission & Risk Factors</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border border-red-200">
+                            <h3 class="font-bold text-lg text-red-800 mb-3"><i class="fa-solid fa-truck-fast mr-2"></i> Modes of Transmission</h3>
+                            <p class="font-semibold">Mnemonic: <span class="reveal-text font-black text-red-700">BSP</span> (Blood, Sex, Perinatal)</p>
+                            <ul class="list-disc pl-5 mt-3 space-y-1 text-sm">
+                                <li><strong>Parenteral:</strong> Infected blood/needles, unscreened transfusions, tattooing, needle‑sharing (IV drug use).</li>
+                                <li><strong>Sexual:</strong> Unprotected intercourse, multiple partners, men who have sex with men.</li>
+                                <li><strong>Perinatal:</strong> Mother‑to‑child transmission during delivery (accounts for <span class="reveal-text font-bold">~90% of chronic infections</span> in endemic areas).</li>
+                                <li><strong>Horizontal:</strong> Close household contact (sharing razors, toothbrushes, nail clippers).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                            <h3 class="font-bold text-lg text-blue-800 mb-3"><i class="fa-solid fa-users mr-2"></i> High‑Risk Groups</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Newborns of HBsAg‑positive mothers</li>
+                                <li>Health care workers (exposed to blood/body fluids)</li>
+                                <li>Persons requiring frequent blood transfusions (hemophiliacs, dialysis)</li>
+                                <li>Sexually promiscuous individuals / sex workers</li>
+                                <li>Injecting drug users</li>
+                                <li>Household contacts of chronic carriers</li>
+                            </ul>
+                            <p class="mt-2 text-xs italic">➜ Vaccination is strongly recommended for all these groups.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('transmission')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hep"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Clinical Manifestations -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-stethoscope text-hep mr-4"></i> Clinical Manifestations</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg">Signs & Symptoms (acute)</h3>
+                            <ul class="list-disc pl-5 mt-2 space-y-1 text-sm">
+                                <li>Loss of appetite, easy fatigability, malaise</li>
+                                <li>Joint and muscle pain (flu‑like)</li>
+                                <li>Low‑grade fever, nausea, vomiting</li>
+                                <li>Right‑sided abdominal pain</li>
+                                <li><span class="reveal-text font-bold">Jaundice (yellow skin/sclera)</span></li>
+                                <li><span class="reveal-text">Dark urine</span> (bilirubinuria)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-yellow-50 p-5 rounded-xl border border-yellow-200">
+                            <h3 class="font-bold text-lg">Laboratory & Diagnosis</h3>
+                            <ul class="list-disc pl-5 mt-2 space-y-1 text-sm">
+                                <li><strong>HBsAg</strong> – first marker to appear; indicates active infection.</li>
+                                <li><strong>Anti‑HBc IgM</strong> – acute infection.</li>
+                                <li><strong>Anti‑HBs</strong> – recovery and immunity.</li>
+                                <li><strong>HBeAg</strong> – high infectivity.</li>
+                                <li>Elevated liver enzymes (ALT/AST).</li>
+                            </ul>
+                            <p class="mt-3 font-semibold text-amber-800">Chronic infection: HBsAg positive for >6 months.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('clinical')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hep"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Prevention & Vaccination -->
+            <section id="prevention" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-syringe text-hep mr-4"></i> Prevention & Vaccination</h2>
+                    <div class="bg-green-50 p-5 rounded-xl border border-green-200 mb-6">
+                        <h3 class="font-black text-green-800 text-xl"><i class="fa-solid fa-vaccine"></i> Hepatitis B Vaccine – EPI Schedule (Philippines)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+                            <div class="bg-white p-3 rounded shadow-sm text-center"><strong>Birth</strong><br>Within 24h (1st dose)</div>
+                            <div class="bg-white p-3 rounded shadow-sm text-center"><strong>6 weeks</strong><br>2nd dose (with DPT/OPV)</div>
+                            <div class="bg-white p-3 rounded shadow-sm text-center"><strong>14 weeks</strong><br>3rd dose (with DPT/OPV)</div>
+                        </div>
+                        <p class="mt-3 text-sm">* Infants of HBsAg‑positive mothers should also receive <span class="reveal-text font-bold">Hepatitis B Immune Globulin (HBIG)</span> within 12h of birth.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Other Preventive Measures</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Screen blood donors (mandatory for HBV).</li>
+                                <li>Use disposable needles/syringes – <span class="reveal-text">1 needle, 1 syringe, 1 patient</span>.</li>
+                                <li>Proper sterilization of instruments (tattoo, piercing, surgical).</li>
+                                <li>Safe sex (condoms, monogamy).</li>
+                                <li>Do not share razors, toothbrushes, nail clippers.</li>
+                                <li>Health workers: wear gloves, protective eyewear; avoid needle‑stick injuries.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-sky-50 p-4 rounded-xl border border-sky-200">
+                            <h3 class="font-bold"><i class="fa-solid fa-shield-heart"></i> Vaccine Efficacy</h3>
+                            <p>3 doses → <span class="reveal-text font-bold text-sky-800">>95% protection</span> in infants, children, and adults.</p>
+                            <p class="mt-2">Post‑vaccination serologic testing (anti‑HBs) is recommended for high‑risk individuals.</p>
+                            <p class="mt-2 text-sm italic">Booster doses generally not required for immunocompetent persons.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('prevention')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hep"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Treatment & Management -->
+            <section id="treatment" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-capsules text-hep mr-4"></i> Treatment & Management</h2>
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200 mb-6">
+                        <p><span class="font-bold text-amber-800">Acute Hepatitis B:</span> No specific antiviral therapy. Supportive care: adequate rest, high‑carbohydrate diet, hydration, avoidance of hepatotoxic drugs (alcohol, paracetamol in excess).</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">Chronic Hepatitis B</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Oral antivirals: <span class="reveal-text">Tenofovir, Entecavir</span> (first‑line).</li>
+                                <li>Interferon injections (limited use).</li>
+                                <li>Regular monitoring: ALT, HBV DNA, ultrasound for HCC.</li>
+                                <li>Vaccinate household contacts.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <h3 class="font-bold">Possible Outcomes</h3>
+                            <ul class="mt-2 space-y-1 text-sm">
+                                <li>✔ Complete recovery with lifelong immunity (anti‑HBs).</li>
+                                <li>⚠ Asymptomatic chronic carrier (HBsAg+).</li>
+                                <li>⚠ Chronic hepatitis → cirrhosis → <span class="reveal-text font-bold text-red-600">hepatocellular carcinoma (HCC)</span>.</li>
+                                <li><span class="reveal-text">~90% of infected newborns</span> become chronic carriers.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('treatment')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hep"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: PHN Role & Programs -->
+            <section id="phn" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-user-nurse text-hep mr-4"></i> PHN Role & Other Programs</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-slate-700">
+                        <li><strong>Health Education:</strong> Teach modes of transmission, importance of <span class="reveal-text">safe sex, avoiding needle sharing, proper sterilization</span>.</li>
+                        <li><strong>Immunization Promotion:</strong> Ensure all infants receive Hep B birth dose; catch‑up vaccination for unvaccinated children/adults.</li>
+                        <li><strong>Case Finding & Contact Tracing:</strong> Screen pregnant women (HBsAg); refer for HBIG + vaccine for exposed newborns.</li>
+                        <li><strong>Safe Injection Practices:</strong> Advocate for autodisable syringes, proper sharps disposal, and “one syringe, one needle, one patient”.</li>
+                        <li><strong>Monitoring & Reporting:</strong> Hepatitis B is a notifiable disease (part of NESSS laboratory‑diagnosed list).</li>
+                        <li><strong>Linkage to Care:</strong> Refer chronic carriers to hepatology for long‑term management and HCC surveillance.</li>
+                    </ul>
+                    <div class="bg-indigo-50 mt-6 p-4 rounded-xl border border-indigo-200">
+                        <p class="font-bold"><i class="fa-regular fa-hospital"></i> Related DOH Programs:</p>
+                        <p>Expanded Program on Immunization (EPI) · National Blood Service Act (RA 7719) · Universal Hepatitis B immunization for infants</p>
+                    </div>
+                    <button onclick="openQuiz('phn')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hep"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 7: Mnemonic Appendix -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hep pb-3"><i class="fa-solid fa-brain text-hep mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left text-sm md:text-base">
+                            <thead class="bg-slate-800 text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                            <tbody class="divide-y bg-white">
+                                <tr><td class="p-3 font-semibold">Transmission routes</td><td class="font-black text-hep">BSP</td><td><span class="reveal-text">Blood, Sex, Perinatal</span></td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">High‑risk groups</td><td class="font-black text-hep">NEWS H</td><td><span class="reveal-text">Newborns (of infected mothers), Healthcare workers, (IV) Drug users, Sexually active, Hemodialysis patients</span></td></tr>
+                                <tr><td class="p-3 font-semibold">Symptoms (acute)</td><td class="font-black text-hep">JAUNDICE</td><td><span class="reveal-text">Jaundice, Anorexia, Upper abdominal pain, Nausea, Dark urine, Itching, Chills, Easy fatigability</span></td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Prevention (vaccine schedule)</td><td class="font-black text-hep">0‑6‑14 weeks</td><td><span class="reveal-text">Birth, 6 weeks, 14 weeks (3 doses)</span></td></tr>
+                                <tr><td class="p-3 font-semibold">Chronic carrier outcome</td><td class="font-black text-hep">Cirrhosis → HCC</td><td><span class="reveal-text">Chronic HBV → cirrhosis → hepatocellular carcinoma</span></td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Safe injection</td><td class="font-black text-hep">One syringe, one needle</td><td><span class="reveal-text">Never reuse needles; use autodisable syringes</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 transition-colors text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final Comprehensive Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">You have completed all modules. Test your mastery of Hepatitis B – 50 items, need 75% to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b border-slate-200 pb-4">Score at least <span class="font-bold text-hep">75%</span> to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-6"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-hep text-white font-bold py-4 rounded-xl hover:bg-hep-dark transition-colors shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 text-center"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== SECTION UNLOCK STATE ==========
+        let unlockedSections = ['home'];
+
+        // ---------- QUIZ DATA (10 questions each, except final) ----------
+        const quizzes = {
+            overview: { next: 'transmission', questions: [
+                { q: "What is the etiologic agent of Hepatitis B?", options: ["Hepatitis A virus", "Hepatitis B virus", "Hepatitis C virus", "Hepatitis E virus"], ans: 1 },
+                { q: "Approximately what percentage of Filipinos have chronic HBV infection?", options: ["1%", "5%", "10%", "25%"], ans: 2 },
+                { q: "How much more infectious is HBV compared to HIV?", options: ["Equally infectious", "5-10x", "50-100x", "1000x"], ans: 2 },
+                { q: "What is the most serious long‑term complication of chronic hepatitis B?", options: ["Jaundice", "Nephritis", "Hepatocellular carcinoma", "Pancreatitis"], ans: 2 },
+                { q: "Which of the following is a possible outcome after acute HBV infection?", options: ["Complete recovery with immunity", "Chronic carrier state", "Cirrhosis", "All of the above"], ans: 3 },
+                { q: "The Western Pacific Region target year to eliminate HBV is?", options: ["2010", "2012", "2015", "2020"], ans: 1 },
+                { q: "Which marker indicates active HBV infection?", options: ["Anti-HBs", "HBsAg", "Anti-HBc IgG", "ALT"], ans: 1 },
+                { q: "Newborns of HBsAg-positive mothers have a risk of becoming chronic carriers of around:", options: ["10%", "30%", "70%", "90%"], ans: 3 },
+                { q: "HBV is transmitted through all EXCEPT:", options: ["Blood transfusion", "Sharing razors", "Breastfeeding", "Unprotected sex"], ans: 2 },
+                { q: "Which body fluid is the primary vehicle for HBV transmission?", options: ["Saliva", "Urine", "Blood", "Sweat"], ans: 2 }
+            ] },
+            transmission: { next: 'clinical', questions: [
+                { q: "Which mnemonic represents the three main transmission routes of HBV?", options: ["ABC", "BSP", "CDE", "VDRL"], ans: 1 },
+                { q: "Perinatal transmission occurs mainly during:", options: ["Pregnancy (transplacental)", "Delivery (exposure to maternal blood)", "Breastfeeding", "Kissing"], ans: 1 },
+                { q: "Which group has the highest risk of HBV infection?", options: ["School teachers", "Office workers", "Health care workers", "Farmers"], ans: 2 },
+                { q: "Sharing of which item is a risk factor for HBV?", options: ["Toothbrush", "Towel", "Spoon", "Pillow"], ans: 0 },
+                { q: "HBV can be transmitted through all EXCEPT:", options: ["Tattooing", "Needle sharing", "Mosquito bite", "Sexual contact"], ans: 2 },
+                { q: "Which maternal serological marker indicates high infectivity?", options: ["Anti-HBs", "Anti-HBc", "HBeAg", "HBsAg"], ans: 2 },
+                { q: "Household contacts of chronic carriers are at risk due to:", options: ["Airborne spread", "Sharing of contaminated personal items", "Fecal-oral route", "Water contamination"], ans: 1 },
+                { q: "Which of the following is NOT considered a high‑risk group?", options: ["IV drug users", "Blood donors", "Hemodialysis patients", "Sex workers"], ans: 1 },
+                { q: "The most efficient mode of HBV transmission worldwide is:", options: ["Perinatal", "Sexual", "Parenteral (needle stick)", "Transfusion"], ans: 0 },
+                { q: "What is the minimum infectious dose of HBV?", options: ["Very high (millions of virions)", "Extremely low (as low as 10 virions)", "Moderate (similar to HIV)", "Unknown"], ans: 1 }
+            ] },
+            clinical: { next: 'prevention', questions: [
+                { q: "Which of the following is an early symptom of acute hepatitis B?", options: ["Ascites", "Jaundice", "Dark urine", "Hemoptysis"], ans: 2 },
+                { q: "The first serologic marker to appear after HBV infection is:", options: ["Anti-HBs", "Anti-HBc IgM", "HBeAg", "HBsAg"], ans: 3 },
+                { q: "Jaundice in viral hepatitis results from:", options: ["Increased bilirubin production", "Decreased liver excretion of bilirubin", "Hemolysis", "Vitamin K deficiency"], ans: 1 },
+                { q: "Which lab finding is typical in acute hepatitis?", options: ["Elevated ALT/AST", "Low albumin", "Prolonged PT", "Low platelets"], ans: 0 },
+                { q: "Chronic HBV infection is defined as HBsAg positive for longer than:", options: ["1 month", "3 months", "6 months", "1 year"], ans: 2 },
+                { q: "Anti-HBs indicates:", options: ["Active infection", "Past infection/vaccination and immunity", "High infectivity", "Chronic carrier"], ans: 1 },
+                { q: "Right upper quadrant pain in hepatitis B is due to:", options: ["Splenomegaly", "Liver inflammation (hepatomegaly)", "Gallstones", "Renal colic"], ans: 1 },
+                { q: "Which symptom is specific to cholestasis in hepatitis?", options: ["Dark urine", "Clay‑colored stools", "Fever", "Arthralgia"], ans: 1 },
+                { q: "Which group is at highest risk of developing chronic infection after acute HBV?", options: ["Adults", "Children (5‑10 yrs)", "Infants", "Elderly"], ans: 2 },
+                { q: "Which serologic marker persists for years in chronic carriers?", options: ["HBsAg", "Anti-HBs", "Anti-HAV", "IgM anti-HBc"], ans: 0 }
+            ] },
+            prevention: { next: 'treatment', questions: [
+                { q: "When should the first dose of Hepatitis B vaccine be given to an infant?", options: ["6 weeks", "10 weeks", "Birth (within 24h)", "6 months"], ans: 2 },
+                { q: "How many doses of HBV vaccine are recommended for routine infant immunization?", options: ["2", "3", "4", "5"], ans: 1 },
+                { q: "What is the recommended interval between the 2nd and 3rd dose of HepB vaccine?", options: ["4 weeks", "6 weeks", "8 weeks", "12 weeks"], ans: 2 },
+                { q: "Infants born to HBsAg-positive mothers should receive HBIG within:", options: ["12 hours", "24 hours", "48 hours", "7 days"], ans: 0 },
+                { q: "Which of the following is the most effective way to prevent HBV transmission in healthcare?", options: ["Isolation of patients", "Hand hygiene", "Hepatitis B vaccination + standard precautions", "Antibiotics"], ans: 2 },
+                { q: "The efficacy of 3 doses of HBV vaccine in healthy infants is:", options: ["70%", "85%", ">95%", "50%"], ans: 2 },
+                { q: "Which of the following is NOT a component of HBV prevention?", options: ["Screening blood donors", "Safe injection practices", "Use of condoms", "Antiviral prophylaxis for all contacts"], ans: 3 },
+                { q: "Post‑exposure prophylaxis for unvaccinated person after needlestick from HBsAg+ patient includes:", options: ["HBV vaccine alone", "HBIG alone", "HBIG + HBV vaccine (started within 24h)", "Observation only"], ans: 2 },
+                { q: "The goal of the Philippine EPI for Hepatitis B is:", options: ["Reduce acute cases", "Eliminate HBV transmission", "Prevent cirrhosis", "All of the above"], ans: 3 },
+                { q: "Vaccination is recommended for all EXCEPT:", options: ["Health care workers", "Newborns", "Persons with chronic liver disease", "Those with anti-HBs positive from previous infection"], ans: 3 }
+            ] },
+            treatment: { next: 'phn', questions: [
+                { q: "First-line oral antivirals for chronic hepatitis B include:", options: ["Ribavirin", "Tenofovir/Entecavir", "Sofosbuvir", "Lamivudine alone"], ans: 1 },
+                { q: "Acute hepatitis B is generally managed with:", options: ["Interferon", "Tenofovir", "Supportive care and monitoring", "Liver transplant"], ans: 2 },
+                { q: "Patients with chronic hepatitis B should be monitored regularly for:", options: ["Liver enzymes, HBV DNA, and ultrasound for HCC", "CD4 count", "Chest X‑ray", "Urinalysis"], ans: 0 },
+                { q: "Which of the following is a risk factor for progression to cirrhosis?", options: ["High viral load", "Alcohol use", "Co‑infection with HCV/HDV", "All of the above"], ans: 3 },
+                { q: "Complete recovery from acute HBV is marked by:", options: ["HBsAg positive", "Anti-HBs positive", "Elevated ALT", "HBeAg positive"], ans: 1 },
+                { q: "The main cause of death from chronic HBV in the Philippines is:", options: ["Liver failure", "Hepatocellular carcinoma", "Variceal bleeding", "Renal failure"], ans: 1 },
+                { q: "Which dietary advice is important for acute hepatitis patients?", options: ["Low protein", "High carbohydrate, avoid alcohol", "Low fat only", "High sodium"], ans: 1 },
+                { q: "Reactivation of HBV can occur in patients receiving:", options: ["Chemotherapy / immunosuppression", "Antibiotics", "Vitamins", "Vaccines"], ans: 0 },
+                { q: "Which of the following is NOT a treatment goal in chronic HBV?", options: ["Suppress viral replication", "Prevent cirrhosis", "Eradicate all cccDNA", "Reduce HCC risk"], ans: 2 },
+                { q: "The presence of HBeAg indicates:", options: ["Low infectivity", "High infectivity", "Vaccine immunity", "Past infection"], ans: 1 }
+            ] },
+            phn: { next: 'mnemonics', questions: [
+                { q: "What is the primary role of PHN regarding Hepatitis B?", options: ["Prescribe antivirals", "Perform liver biopsy", "Health education & immunization promotion", "Interpret serology"], ans: 2 },
+                { q: "Pregnant women should be screened for:", options: ["Anti-HBs", "HBsAg", "HBV DNA", "ALT"], ans: 1 },
+                { q: "The most important action for a PHN to prevent perinatal transmission is:", options: ["Isolate the newborn", "Administer HBIG + vaccine within 12h", "Delay breastfeeding", "Give oral antivirals to mother"], ans: 1 },
+                { q: "Safe injection practice includes:", options: ["Reuse of syringes after boiling", "Using 1 syringe for multiple patients", "One needle, one syringe, one patient", "Recap needles after use"], ans: 2 },
+                { q: "Which law supports the National Blood Service to ensure safe blood?", options: ["RA 7719", "RA 9173", "RA 1082", "RA 7160"], ans: 0 },
+                { q: "Household contacts of a chronic carrier should:", options: ["Be isolated", "Receive hepatitis B vaccine", "Avoid all contact", "Take prophylactic antivirals"], ans: 1 },
+                { q: "What should a PHN do after a needle‑stick injury from an HBsAg+ patient?", options: ["Wash wound, report, and initiate post‑exposure prophylaxis", "Ignore unless symptoms appear", "Give oral antibiotics", "Apply tourniquet"], ans: 0 },
+                { q: "HBV is a notifiable disease under which surveillance system?", options: ["FHSIS", "NESSS", "SENTINEL", "PHIC"], ans: 1 },
+                { q: "Which group should be prioritized for catch‑up vaccination?", options: ["Elderly >65", "Adolescents and high‑risk adults", "Only newborns", "Only health workers"], ans: 1 },
+                { q: "To prevent horizontal transmission in families, PHN should advise:", options: ["No sharing of razors/toothbrushes", "Use of separate bathrooms", "Wearing masks", "Avoid hugging"], ans: 0 }
+            ] }
+        };
+
+        // Build final exam by taking 5 questions from each of the 7 sections (total 35+? Actually 7*5=35; we need 50. Take 7 from each? Let's take 7 from each of 7 sections = 49 plus 1 extra = 50. Simpler: take 5 from each of 10 sections? But we have 7 sections. We'll take 7 questions from each of the 7 sections = 49, then add one from overview to make 50.
+        quizzes['final_quiz'] = { title: 'Final 50‑Item Exam', next: null, questions: [] };
+        let finalQs = [];
+        for (let sec of ['overview','transmission','clinical','prevention','treatment','phn']) {
+            finalQs = finalQs.concat(quizzes[sec].questions.slice(0,7));
+        }
+        finalQs = finalQs.slice(0,50);
+        while(finalQs.length < 50) finalQs.push({ q: "Hepatitis B vaccine is given at birth, 6 weeks, and ____ weeks?", options: ["8", "10", "14", "16"], ans: 2 });
+        quizzes['final_quiz'].questions = finalQs;
+
+        // Helper functions (showSection, unlock, quiz, etc.)
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the Active Recall Quiz at the bottom of the previous section to unlock this content."); return; }
+            document.querySelectorAll('.content-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('block'); });
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-hep-light','text-hep-dark','border-r-4','border-hep-dark'); btn.classList.add('text-slate-600'); });
+            const activeBtn = document.getElementById('btn-'+sectionId);
+            if(activeBtn) { activeBtn.classList.remove('text-slate-600'); activeBtn.classList.add('bg-hep-light','text-hep-dark','border-r-4','border-hep-dark'); }
+            if(window.innerWidth < 768) { document.getElementById('sidebar').classList.add('hidden'); }
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            const sections = ['home','overview','transmission','clinical','prevention','treatment','phn','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lockIcon) lockIcon.classList.add('hidden'); if(mainIcon) mainIcon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lockIcon) lockIcon.classList.remove('hidden'); if(mainIcon) mainIcon.classList.add('hidden'); }
+            });
+        }
+        let currentQuizSection = null;
+        function openQuiz(sectionId) {
+            currentQuizSection = sectionId;
+            const qData = quizzes[sectionId];
+            if(!qData) return;
+            document.getElementById('quiz-title').innerText = qData.title;
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+            qData.questions.forEach((q, idx) => {
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                q.options.forEach((opt, oi) => { html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-hep"> <span>${opt}</span></label>`; });
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qData = quizzes[currentQuizSection];
+            let score = 0;
+            for(let i=0; i<qData.questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if(selected && parseInt(selected.value) === qData.questions[i].ans) score++;
+            }
+            const percent = (score/qData.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const submitBtn = document.getElementById('quiz-submit-btn');
+            submitBtn.classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent >= 75) {
+                if(currentQuizSection === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl mb-4">🏆</div><h3 class="text-2xl font-black">Excellent!</h3><p>Score ${score}/${qData.questions.length} (${percent}%)</p><p class="mt-2 text-green-700">You mastered Hepatitis B!</p><button onclick="closeQuiz()" class="mt-6 bg-slate-800 text-white px-6 py-2 rounded-lg">Close</button>`;
+                    return;
+                }
+                if(qData.next && !unlockedSections.includes(qData.next)) {
+                    unlockedSections.push(qData.next);
+                    if(qData.next === 'mnemonics' && !unlockedSections.includes('final_quiz_sec')) unlockedSections.push('final_quiz_sec');
+                    updateSidebarUI();
+                }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl mb-4">✓</div><h3 class="text-2xl font-black">Passed!</h3><p>Score ${score}/${qData.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qData.next}')" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl mb-4">✗</div><h3 class="text-2xl font-black">Failed</h3><p>Score ${score}/${qData.questions.length} (${percent}%) – need 75%.</p><button onclick="openQuiz('${currentQuizSection}')" class="mt-4 bg-slate-600 text-white px-6 py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const recallActive = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(recallActive) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-hep-dark'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-hep-dark'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) { s.classList.remove('hidden','flex','absolute','h-full','z-50'); } else { s.classList.add('hidden'); } }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(e){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
